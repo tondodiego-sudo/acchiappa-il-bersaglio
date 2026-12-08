@@ -1,0 +1,485 @@
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 95vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #141414;
+    color: #ffffff;
+    margin: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+    overflow-x: hidden;
+}
+
+/* Sfondo animato dietro ai menu */
+#bg-animato {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+}
+
+#menu, #area-gioco, #game-over, #schermata-opzioni, #schermata-obiettivi, #schermata-classifica, #schermata-negozio, #schermata-armadietto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    z-index: 10;
+}
+
+.nascosto {
+    display: none !important;
+}
+
+.oro {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+.badge-monete {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background-color: rgba(34, 34, 34, 0.92);
+    border: 2px solid #ffd700;
+    color: #ffd700;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1.05rem;
+    z-index: 40;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.header-menu {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+#btn-tendina {
+    margin-top: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    font-size: 1.4rem;
+    background-color: rgba(34, 34, 34, 0.92);
+    color: #00ff00;
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+#menu-tendina {
+    margin-top: 8px;
+    background-color: #222222;
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 205px;
+    z-index: 70;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+#menu-tendina button {
+    margin-top: 0;
+    padding: 13px 16px;
+    font-size: 0.95rem;
+    background-color: #222222;
+    color: #ffffff;
+    text-align: left;
+    border-radius: 0;
+    border-bottom: 1px solid #333333;
+    width: 100%;
+    transition: background-color 0.15s;
+}
+
+#menu-tendina button:last-child {
+    border-bottom: none;
+}
+
+#menu-tendina button:hover, #menu-tendina button:active {
+    background-color: #333333;
+    color: #00ff00;
+    transform: none;
+}
+
+#notifica-obiettivo {
+    position: fixed;
+    top: 15px;
+    background-color: #ffd700;
+    color: #141414;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    z-index: 100;
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+}
+
+/* Card centrale uniforme */
+.card-menu-principale, .box-pannello {
+    background-color: rgba(32, 32, 32, 0.94);
+    border: 2px solid #3a3a3a;
+    border-radius: 14px;
+    padding: 20px;
+    width: 88vw;
+    max-width: 370px;
+    margin-bottom: 12px;
+    box-sizing: border-box;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.card-menu-principale {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 26px 22px;
+}
+
+.tag-arcade {
+    background-color: rgba(0, 255, 0, 0.12);
+    color: #00ff00;
+    border: 1px solid #00ff00;
+    font-size: 0.72rem;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+#menu h1 {
+    color: #00ff00;
+    font-size: 1.85rem;
+    margin: 4px 0 8px 0;
+    line-height: 1.2;
+}
+
+.sottotitolo-menu {
+    color: #cccccc;
+    font-size: 0.92rem;
+    margin: 0 0 14px 0;
+}
+
+.box-record {
+    background-color: #181818;
+    border: 1px solid #444444;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.92rem;
+    color: #ffd700;
+    margin-bottom: 14px;
+}
+
+#input-nome {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 15px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 2px solid #00ff00;
+    background-color: #121212;
+    color: #ffffff;
+    text-align: center;
+    outline: none;
+}
+
+.box-anteprima {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #141414;
+    border: 1px solid #3a3a3a;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 14px;
+}
+
+#canvas-anteprima {
+    width: 100px;
+    height: 100px;
+    background-color: #000000;
+    border: 2px solid #333333;
+    border-radius: 8px;
+    margin-top: 0;
+}
+
+.rarita-comune { color: #bbbbbb; font-weight: bold; margin-top: 6px; }
+.rarita-rara { color: #3399ff; font-weight: bold; margin-top: 6px; }
+.rarita-epica { color: #cc33ff; font-weight: bold; margin-top: 6px; }
+.rarita-leggendaria { color: #ffd700; font-weight: bold; margin-top: 6px; }
+
+.box-scroll {
+    max-height: 55vh;
+    overflow-y: auto;
+}
+
+#lista-classifica {
+    text-align: left;
+    padding-left: 25px;
+    margin: 0;
+    line-height: 1.9;
+    font-size: 0.95rem;
+}
+
+.saldo-negozio {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: #dddddd;
+}
+
+.articolo-negozio {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #333333;
+    text-align: left;
+    gap: 8px;
+}
+
+.articolo-negozio:last-child {
+    border-bottom: none;
+}
+
+.info-articolo strong {
+    display: block;
+    font-size: 0.95rem;
+}
+
+.info-articolo small {
+    color: #aaaaaa;
+    font-size: 0.78rem;
+}
+
+.btn-compra {
+    margin-top: 0;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    background-color: #ffd700;
+    color: #141414;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.btn-comprato {
+    margin-top: 0;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    background-color: #383838;
+    color: #00ff00;
+    border-radius: 6px;
+    cursor: default;
+    white-space: nowrap;
+}
+
+.riga-opzione {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 12px 0;
+    font-size: 0.95rem;
+}
+
+select {
+    padding: 7px 10px;
+    border-radius: 6px;
+    background-color: #121212;
+    color: #ffffff;
+    border: 1px solid #00ff00;
+    font-size: 0.88rem;
+    max-width: 195px;
+}
+
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #00ff00;
+}
+
+#lista-obiettivi {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+#lista-obiettivi li {
+    padding: 10px 0;
+    border-bottom: 1px solid #333333;
+    color: #cccccc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+#lista-obiettivi li:last-child {
+    border-bottom: none;
+}
+
+#lista-obiettivi li.sbloccato {
+    color: #00ff00;
+    font-weight: bold;
+}
+
+/* HUD in partita ad alta leggibilità */
+.barra-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #202020;
+    border: 2px solid #3a3a3a;
+    border-radius: 10px;
+    padding: 8px 14px;
+    width: 92vw;
+    max-width: 560px;
+    margin-bottom: 6px;
+    box-sizing: border-box;
+}
+
+.box-hud-sx {
+    text-align: left;
+}
+
+.box-hud-dx {
+    text-align: right;
+}
+
+.label-hud {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+    color: #888888;
+    font-weight: bold;
+}
+
+.riga-punti-hud {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.valore-punti {
+    font-size: 1.65rem;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.combo-off {
+    background-color: #2d2d2d;
+    color: #888888;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.combo-on {
+    background-color: rgba(255, 215, 0, 0.18);
+    border: 1px solid #ffd700;
+    color: #ffd700;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+#stato-powerup {
+    font-weight: bold;
+    color: #aaaaaa;
+    font-size: 0.92rem;
+    margin: 2px 0 0 0;
+}
+
+.bottoni-fine {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    justify-content: center;
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #141414;
+    background-color: #00ff00;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.15s;
+}
+
+.btn-principale {
+    width: 100%;
+}
+
+button:active {
+    background-color: #33ff33;
+    transform: scale(0.97);
+}
+
+.btn-secondario {
+    background-color: #ffffff;
+}
+
+canvas#gioco {
+    background-color: #000000;
+    border: 3px solid #00ff00;
+    border-radius: 8px;
+    width: 92vw;
+    max-width: 560px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+}
+
+#controlli-touch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 12px;
+    gap: 8px;
+}
+
+.riga-orizzontale {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-dir {
+    margin-top: 0;
+    width: 68px;
+    height: 58px;
+    padding: 0;
+    font-size: 1.5rem;
+    background-color: #242424;
+    color: #00ff00;
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+}
+
+.btn-dir:active {
+    background-color: #00ff00;
+    color: #141414;
+}

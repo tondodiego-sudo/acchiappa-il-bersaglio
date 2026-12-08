@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Acchiappa il Bersaglio</title>
+    <link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+    <!-- Sfondo animato dinamico dietro al menu -->
+    <canvas id="bg-animato"></canvas>
+
+    <div id="notifica-obiettivo" class="nascosto">
+        🏆 <span id="testo-notifica"></span>
+    </div>
+
+    <div id="menu">
+        <div class="badge-monete">🪙 <span id="monete-menu">0</span></div>
+
+        <div class="header-menu">
+            <button type="button" id="btn-tendina" aria-label="Menu">☰</button>
+            <div id="menu-tendina" class="nascosto">
+                <button type="button" id="voce-classifica">🏆 Classifica (Top 15)</button>
+                <button type="button" id="voce-negozio">🛒 Negozio del Giorno</button>
+                <button type="button" id="voce-armadietto">🎒 Armadietto</button>
+                <button type="button" id="voce-obiettivi">🏅 Obiettivi del Giorno</button>
+                <button type="button" id="voce-opzioni">⚙️ Opzioni</button>
+            </div>
+        </div>
+
+                <div class="card-menu">
+            <h1 class="titolo-gioco">ACCHIAPPA<br>IL BERSAGLIO</h1>
+            <p class="sottotitolo-gioco">Prendi il cubo <span class="rosso-testo">rosso</span> ed evita i nemici!</p>
+
+            <div class="box-record">
+                ⭐ Record Personale: <strong id="record-personale">0</strong> pt
+            </div>
+
+            <input type="text" id="input-nome" placeholder="Inserisci il tuo Nickname..." maxlength="15">
+            <button type="button" id="btn-gioca" class="btn-principale">▶ GIOCA ORA</button>
+        </div>
+    </div>
+
+    <div id="schermata-classifica" class="nascosto">
+        <h2>🏆 TOP 15 GIOCATORI</h2>
+        <div class="box-pannello box-scroll">
+            <ol id="lista-classifica">
+                <li>Caricamento classifica...</li>
+            </ol>
+        </div>
+        <button type="button" id="btn-chiudi-classifica" class="btn-secondario">TORNA AL MENU</button>
+    </div>
+
+    <div id="schermata-negozio" class="nascosto">
+        <h2>🛒 NEGOZIO DEL GIORNO</h2>
+        <p class="saldo-negozio">Saldo: <strong>🪙 <span id="monete-negozio">0</span></strong> • Cambio tra: <strong id="timer-negozio">--:--:--</strong></p>
+        <div class="box-pannello box-scroll" id="lista-negozio"></div>
+        <button type="button" id="btn-chiudi-negozio" class="btn-secondario">TORNA AL MENU</button>
+    </div>
+
+    <div id="schermata-armadietto" class="nascosto">
+        <h2>🎒 ARMADIETTO</h2>
+        <div class="box-pannello">
+            <div class="box-anteprima">
+                <canvas id="canvas-anteprima" width="100" height="100"></canvas>
+                <small id="badge-rarita-anteprima" class="rarita-comune">Comune</small>
+            </div>
+
+            <div class="riga-opzione">
+                <label for="select-colore">Colore Base:</label>
+                <select id="select-colore"></select>
+            </div>
+
+            <div class="riga-opzione">
+                <label for="select-skin">Skin Equipaggiata:</label>
+                <select id="select-skin"></select>
+            </div>
+        </div>
+        <button type="button" id="btn-chiudi-armadietto" class="btn-principale">EQUIPAGGIA E TORNA</button>
+    </div>
+
+    <div id="schermata-opzioni" class="nascosto">
+        <h2>⚙️ OPZIONI</h2>
+        <div class="box-pannello">
+            <div class="riga-opzione">
+                <label for="check-touch">Frecce su schermo:</label>
+                <input type="checkbox" id="check-touch" checked>
+            </div>
+
+            <div class="riga-opzione">
+                <label for="check-suoni">Effetti sonori:</label>
+                <input type="checkbox" id="check-suoni" checked>
+            </div>
+        </div>
+        <button type="button" id="btn-chiudi-opzioni" class="btn-principale">SALVA E TORNA</button>
+    </div>
+
+    <div id="schermata-obiettivi" class="nascosto">
+        <h2>🏅 OBIETTIVI DEL GIORNO</h2>
+        <p class="saldo-negozio">Completati: <strong id="conteggio-obiettivi">0/4</strong> • Rinnovo tra: <strong id="timer-sfida">--:--:--</strong></p>
+        <div class="box-pannello box-scroll">
+            <ul id="lista-obiettivi"></ul>
+        </div>
+        <button type="button" id="btn-chiudi-obiettivi" class="btn-secondario">TORNA AL MENU</button>
+    </div>
+
+    <div id="area-gioco" class="nascosto">
+        <div class="barra-info">
+            <div class="box-hud-sx">
+                <span class="label-hud">PUNTEGGIO</span>
+                <div class="riga-punti-hud">
+                    <span id="punteggio" class="valore-punti">0</span>
+                    <span id="stato-combo" class="combo-off">x1</span>
+                </div>
+            </div>
+            <div class="box-hud-dx">
+                <span class="label-hud">POTENZIAMENTO</span>
+                <p id="stato-powerup">Nessuno</p>
+            </div>
+        </div>
+
+        <canvas id="gioco" width="560" height="560"></canvas>
+
+        <div id="controlli-touch">
+            <button type="button" class="btn-dir" id="btn-su">▲</button>
+            <div class="riga-orizzontale">
+                <button type="button" class="btn-dir" id="btn-sinistra">◀</button>
+                <button type="button" class="btn-dir" id="btn-giu">▼</button>
+                <button type="button" class="btn-dir" id="btn-destra">▶</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-over" class="nascosto">
+        <div class="card-menu-principale">
+            <h1 style="color: #ff3b3b; margin-top: 0;">GAME OVER!</h1>
+            <p>Giocatore: <strong id="nome-finale"></strong></p>
+            <p style="font-size: 1.2rem;">Punteggio: <strong id="punteggio-finale" style="color: #00ff00;">0</strong> pt</p>
+            <p class="oro">+<span id="monete-guadagnate">0</span> 🪙 guadagnate</p>
+            <p id="msg-nuovo-record" class="nascosto oro">🎉 NUOVO RECORD PERSONALE!</p>
+            <div class="bottoni-fine">
+                <button type="button" id="btn-riprova" class="btn-principale">RIGIOCA</button>
+                <button type="button" id="btn-menu" class="btn-secondario">MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=7"></script>
+</body>
+</html>

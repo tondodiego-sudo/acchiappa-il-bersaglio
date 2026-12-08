@@ -1,0 +1,33 @@
+{
+  "name": "mio_gioco",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.tuonome.acchiappabersaglio",
+    "productName": "Acchiappa il Bersaglio",
+    "win": {
+      "target": "nsis"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tondodiego-sudo/acchiappa-il-bersaglio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/tondodiego-sudo/acchiappa-il-bersaglio/issues"
+  },
+  "homepage": "https://github.com/tondodiego-sudo/acchiappa-il-bersaglio#readme",
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}
