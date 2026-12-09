@@ -483,3 +483,22 @@ canvas#gioco {
     background-color: #00ff00;
     color: #141414;
 }
+body.slow-motion-active {
+  filter: saturate(0.8) contrast(1.05);
+}
+
+body.slow-motion-active::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 45px rgba(80, 190, 255, 0.45);
+}
+@keyframes blinkInvuln {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.is-invulnerable {
+  animation: blinkInvuln 0.2s infinite;
+}

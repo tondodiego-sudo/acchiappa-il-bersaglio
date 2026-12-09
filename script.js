@@ -951,3 +951,49 @@ function loopSfondo() {
     requestAnimationFrame(loopSfondo);
 }
 requestAnimationFrame(loopSfondo);
+let timeScale = 1;
+let slowMoTimer = null;
+
+function activateSlowMotion(durationMs = 4000, factor = 0.45) {
+  timeScale = factor;
+  document.body.classList.add('slow-motion-active');
+
+  clearTimeout(slowMoTimer);
+  slowMoTimer = setTimeout(() => {
+    timeScale = 1;
+    document.body.classList.remove('slow-motion-active');
+  }, durationMs);
+}
+
+// Esempio d'uso nei tuoi calcoli di movimento o delta-time:
+// velocitaBersaglio * timeScale
+// oppure deltaTime * timeScale
+let hasShield = false;
+let isInvulnerable = false;
+let invulnTimer = null;
+
+function triggerInvulnerability(durationMs = 1500) {
+  isInvulnerable = true;
+  document.body.classList.add('is-invulnerable'); // oppure aggiungi la classe al player / area gioco
+
+  clearTimeout(invulnTimer);
+  invulnTimer = setTimeout(() => {
+    isInvulnerable = false;
+    document.body.classList.remove('is-invulnerable');
+  }, durationMs);
+}
+
+function handlePlayerHit() {
+  // Se è già nei secondi di invincibilità, ignora il danno
+  if (isInvulnerable) return;
+
+  // Se ha lo scudo attivo: rompe lo scudo e attiva 1.5s di invincibilità
+  if (hasShield) {
+    hasShield = false;
+    triggerInvulnerability(1500); // puoi mettere 1000 (1s) o 2000 (2s)
+    return;
+  }
+
+  // Altrimenti applica il danno normale (es. perdi vita / punti / game over)
+  applyNormalDamage();
+}
